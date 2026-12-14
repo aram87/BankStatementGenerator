@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Northstar Bank</title>
+    <link rel="icon" type="image/png" href="~/images/northstar.png" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="container shell d-flex align-items-center justify-content-between py-3" aria-label="Primary">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Northstar <span class="brand-bank">Bank</span></span>
+            </a>
+            <a class="nav-link" asp-controller="Statements" asp-action="Index">Statements</a>
+        </nav>
+    </header>
+    <main id="main" class="flex-grow-1" tabindex="-1">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="container shell d-flex flex-wrap justify-content-between gap-2 py-4">
+            <span class="fw-semibold">Northstar Bank</span>
+            <span>Synthetic demonstration · For demonstration use only</span>
+        </div>
+    </footer>
+</body>
+</html>

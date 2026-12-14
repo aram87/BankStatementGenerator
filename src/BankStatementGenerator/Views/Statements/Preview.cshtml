@@ -1,0 +1,86 @@
+@model BankStatement
+@{
+    ViewData["Title"] = "Statement preview";
+    var start = Model.StartDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    var end = Model.EndDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+}
+<div class="container shell preview-page">
+    <a class="back-link" asp-action="Index" asp-route-accountId="@Model.Account.AccountId"
+       asp-route-startDate="@start" asp-route-endDate="@end">← Change account or dates</a>
+
+    <div class="preview-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+            <h1>Statement preview</h1>
+            <p class="text-secondary mb-0">@Model.Period · @Model.Reference</p>
+        </div>
+        @if (ViewData["CanDownload"] is true)
+        {
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <a class="btn btn-primary" asp-action="Download" asp-route-accountId="@Model.Account.AccountId"
+                   asp-route-startDate="@start" asp-route-endDate="@end">Download PDF Statement <span aria-hidden="true">↓</span></a>
+                <a class="btn btn-outline-secondary" asp-action="DownloadRedacted" asp-route-accountId="@Model.Account.AccountId"
+                   asp-route-startDate="@start" asp-route-endDate="@end">Download Redacted PDF</a>
+            </div>
+        }
+    </div>
+
+    @if (ViewData["DownloadError"] is string error)
+    {
+        <div class="alert alert-warning" role="alert">@error</div>
+    }
+
+    <section class="panel preview-panel" aria-labelledby="balances-title">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+            <div>
+                <h2 id="balances-title">@Model.Customer.FullName</h2>
+                <p class="text-secondary mb-0">@Model.Account.AccountType account · @Model.Account.MaskedNumber · @Model.Account.Currency</p>
+            </div>
+            <p class="demo-label mb-0">Synthetic demonstration</p>
+        </div>
+        <dl class="balance-grid mb-0">
+            <div><dt>Opening balance</dt><dd>@Model.Money(Model.Summary.OpeningBalance)</dd></div>
+            <div><dt>Total credits</dt><dd class="credit">@Model.Money(Model.Summary.TotalCredits)</dd></div>
+            <div><dt>Total debits</dt><dd class="debit">@Model.Money(Model.Summary.TotalDebits)</dd></div>
+            <div class="closing"><dt>Closing balance</dt><dd>@Model.Money(Model.Summary.ClosingBalance)</dd></div>
+        </dl>
+    </section>
+
+    <section class="panel activity-panel" aria-labelledby="activity-title">
+        <div class="activity-heading d-flex align-items-center justify-content-between gap-2">
+            <h2 id="activity-title" class="mb-0">Transaction history</h2>
+            <p class="text-secondary small mb-0">@Model.Summary.TransactionCount posted</p>
+        </div>
+        <div class="table-responsive" tabindex="0" role="region" aria-labelledby="activity-title">
+            <table class="table statement-table align-middle mb-0">
+                <caption class="visually-hidden">Posted transactions and running balances in @Model.Account.Currency</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Reference</th>
+                        <th scope="col" class="text-end">Debit</th>
+                        <th scope="col" class="text-end">Credit</th>
+                        <th scope="col" class="text-end">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @if (Model.Transactions.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center text-secondary py-4">No posted transactions in this period.</td></tr>
+                }
+                @foreach (var row in Model.Transactions)
+                {
+                    <tr>
+                        <td class="text-nowrap">@BankStatement.DisplayDate(row.Transaction.TransactionDate)</td>
+                        <td>@row.Transaction.Description</td>
+                        <td class="reference">@row.Transaction.ReferenceNumber</td>
+                        <td class="text-end debit">@(row.Debit > 0 ? BankStatement.Amount(row.Debit) : "—")</td>
+                        <td class="text-end credit">@(row.Credit > 0 ? BankStatement.Amount(row.Credit) : "—")</td>
+                        <td class="text-end fw-semibold">@BankStatement.Amount(row.RunningBalance)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

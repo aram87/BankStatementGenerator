@@ -1,0 +1,8 @@
+[
+  {"accountId":"A001","customerId":"C001","accountNumber":"90404821","iban":"GB00 NSTR 0000 0090 4048 21","accountType":"Current","currency":"GBP","initialBalance":2450.75,"initialBalanceEffectiveDate":"2026-06-01"},
+  {"accountId":"A002","customerId":"C001","accountNumber":"90404910","iban":"GB00 NSTR 0000 0090 4049 10","accountType":"Savings","currency":"GBP","initialBalance":8400,"initialBalanceEffectiveDate":"2026-06-01"},
+  {"accountId":"A003","customerId":"C002","accountNumber":"90406137","iban":"GB00 NSTR 0000 0090 4061 37","accountType":"Current","currency":"GBP","initialBalance":1625.4,"initialBalanceEffectiveDate":"2026-06-01"},
+  {"accountId":"A004","customerId":"C002","accountNumber":"90406206","iban":"GB00 NSTR 0000 0090 4062 06","accountType":"Savings","currency":"EUR","initialBalance":5250.5,"initialBalanceEffectiveDate":"2026-06-01"},
+  {"accountId":"A005","customerId":"C003","accountNumber":"90407354","iban":"GB00 NSTR 0000 0090 4073 54","accountType":"Current","currency":"GBP","initialBalance":3380.2,"initialBalanceEffectiveDate":"2026-06-01"},
+  {"accountId":"A006","customerId":"C003","accountNumber":"90407485","iban":"GB00 NSTR 0000 0090 4074 85","accountType":"Savings","currency":"GBP","initialBalance":12300,"initialBalanceEffectiveDate":"2026-06-01"}
+]

@@ -1,0 +1,5 @@
+[
+  {"customerId":"C001","fullName":"Eleanor Whitmore","address":"18 Juniper Court\nAlderwick AW1 2DE\nUnited Kingdom","email":"eleanor.whitmore@example.com","customerReferenceNumber":"NS-C-10482"},
+  {"customerId":"C002","fullName":"Marcus Bellamy","address":"7 Finch Row\nBrackenmere BM2 3MO\nUnited Kingdom","email":"marcus.bellamy@example.com","customerReferenceNumber":"NS-C-10716"},
+  {"customerId":"C003","fullName":"Priya Ashcombe","address":"42 Willow Mews\nWest Fenford WF3 4DE\nUnited Kingdom","email":"priya.ashcombe@example.com","customerReferenceNumber":"NS-C-10934"}
+]

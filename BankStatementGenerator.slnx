@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BankStatementGenerator/BankStatementGenerator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BankStatementGenerator.Tests/BankStatementGenerator.Tests.csproj" />
+  </Folder>
+</Solution>

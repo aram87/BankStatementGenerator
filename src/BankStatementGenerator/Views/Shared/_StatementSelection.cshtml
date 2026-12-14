@@ -1,0 +1,71 @@
+@model StatementSelection
+<div class="container shell selection-page">
+    <section class="statement-hero">
+        <div class="hero-copy">
+            <p class="section-label">Synthetic banking demo</p>
+            <h1>Bank Account Statements</h1>
+            <p>Review your account activity, reconcile balances, and download a PDF statement for any period in your account history.</p>
+        </div>
+    </section>
+
+    <section class="panel selection-panel" aria-labelledby="selection-title">
+        <h2 id="selection-title">Create a statement</h2>
+        <p class="text-secondary mb-4">Choose a customer, an account, and an inclusive date range.</p>
+
+        @if (Model.Error is not null)
+        {
+            <div class="alert alert-danger" role="alert">@Model.Error</div>
+        }
+
+        <form method="get" asp-controller="Statements" asp-action="Preview" data-statement-form>
+            <div class="row g-3 g-md-4">
+                <div class="col-md-6">
+                    <label class="form-label" for="customerId">Customer</label>
+                    <select class="form-select" id="customerId" name="customerId" required>
+                        <option value="">Choose a customer</option>
+                        @foreach (var customer in Model.Customers)
+                        {
+                            <option value="@customer.CustomerId" selected="@(customer.CustomerId == Model.CustomerId)">@customer.FullName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="accountId">Bank account</label>
+                    <select class="form-select" id="accountId" name="accountId" required>
+                        <option value="">Choose an account</option>
+                        @foreach (var customer in Model.Customers)
+                        {
+                            <optgroup label="@customer.FullName" data-customer="@customer.CustomerId">
+                                @foreach (var account in Model.Accounts.Where(account => account.CustomerId == customer.CustomerId))
+                                {
+                                    <option value="@account.AccountId" selected="@(account.AccountId == Model.AccountId)">
+                                        @account.AccountType · @account.MaskedNumber · @account.Currency
+                                    </option>
+                                }
+                            </optgroup>
+                        }
+                    </select>
+                </div>
+                <div class="col-12">
+                    <fieldset>
+                        <legend class="visually-hidden">Statement period</legend>
+                        <div class="row g-3 g-md-4">
+                            <div class="col-md-6">
+                                <label class="form-label" for="startDate">Start date</label>
+                                <input class="form-control" type="date" id="startDate" name="startDate" value="@Model.StartDate" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="endDate">End date</label>
+                                <input class="form-control" type="date" id="endDate" name="endDate" value="@Model.EndDate" required />
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="form-actions d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <p class="small text-secondary mb-0">Sample transactions span June to November 2026.</p>
+                <button class="btn btn-primary" type="submit">Generate Statement <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+    </section>
+</div>

@@ -482,4 +482,10 @@ $RECYCLE.BIN/
 *.swp
 # Workspace-local .NET and NuGet caches
 /.dotnet-local/
-/docs
+# Keep publication drafts and review artifacts local. Track only public project documentation.
+/docs/*
+!/docs/architecture.md
+!/docs/screenshots/
+/docs/screenshots/*
+!/docs/screenshots/dashboard.png
+!/docs/screenshots/redacted-download-preview.png
